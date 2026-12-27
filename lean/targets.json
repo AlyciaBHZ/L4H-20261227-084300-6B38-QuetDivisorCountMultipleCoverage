@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "ca23d578ce4eb7d654f1403c5f9906eeff4717b14fae69d9c02d516dc1b71231",
-      "source": {
-        "revision": "8aa63e1502043bdf07a1e323efcb04fff0574bcd",
-        "path": "README.md",
-        "sha256": "ffd7ed83c42613bc36a28f98801cf0d51a83b9511d5f135e52262d8da944492d",
-        "authors": [
-          "Leroy Quet"
-        ],
-        "locator": "Leroy Quet, OEIS A128556, revision thirteen, lines five and six, preceding term rule and permutation question.",
-        "prior_credit": "Leroy Quet posed this question in OEIS A128556 in 2007. Diana L. Mecum extended the data and supplied a table of one thousand terms."
-      },
       "reading": {
         "en": {
           "statement": "For a positive integer $m$, write $d(m)$ for its number of positive divisors. Start with $a(1)=1$. For each $n\\ge 2$, take $a(n)$ to be the smallest positive multiple of $d(a(n-1))$ absent from $a(1),\\ldots,a(n-1)$.\n\nIs this sequence a permutation of the positive integers? Equivalently, for every integer $t\\ge1$, does some $n\\ge1$ satisfy $a(n)=t$?",
@@ -35,7 +23,43 @@
           "title": "按前一项的约数个数取倍数，Quet 的数列能取遍正整数吗？",
           "value": "判断不断变化的约数个数是否会让某个正整数始终无法入选。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The first term is one. The divisor count of one is one, so the least available multiple is two. All later arguments to the divisor count are positive. There is always a positive multiple outside a finite prefix.",
+        "correspondence": {
+          "conclusion": "Every positive integer occurs in the resulting sequence.",
+          "correspondence": "The entry at index zero is the first term. At each following index the predicate tests positivity, divisibility and absence up to and including the previous index. The inequality against every admissible choice fixes the least one. This determines a unique sequence with no repeats, so the final coverage condition is equivalent to a permutation.",
+          "definitions": "The sequence uses natural indices starting at zero for the first term. Each term and each requested value is positive. Candidate multiples use the number of divisors of the last value.",
+          "hypotheses": "For a positive integer $m$, write $d(m)$ for its number of positive divisors. Start with $a(1)=1$. For each $n\\ge 2$, take $a(n)$ to be the smallest positive multiple of $d(a(n-1))$ absent from $a(1),\\ldots,a(n-1)$.",
+          "reviewer": "site-review-0V4TEyaet4kTHxNWRvjUzrl6xL6kQs2yqnmITZBdrXY",
+          "scope": "The first term is one. The divisor count of one is one, so the least available multiple is two. All later arguments to the divisor count are positive. There is always a positive multiple outside a finite prefix.",
+          "source_statement": "For a positive integer $m$, write $d(m)$ for its number of positive divisors. Start with $a(1)=1$. For each $n\\ge 2$, take $a(n)$ to be the smallest positive multiple of $d(a(n-1))$ absent from $a(1),\\ldots,a(n-1)$.\n\nIs this sequence a permutation of the positive integers? Equivalently, for every integer $t\\ge1$, does some $n\\ge1$ satisfy $a(n)=t$?"
+        },
+        "dependencies": "Natural numbers, positive divisors, finite cardinality, divisibility and the usual order.",
+        "domains": "The sequence uses natural indices starting at zero for the first term. Each term and each requested value is positive. Candidate multiples use the number of divisors of the last value.",
+        "evidence": {
+          "audit_sha256": "c50ea4b20b854365a23e6c7c68bdb11c8dbc8a4c01402efcc04b0cfbc2e6c909",
+          "owner_pull_request": 1,
+          "proposal_sha256": "9681e31d537ed623602dd6bf695057882799760a3431bf607af96e2855cdd26f"
+        },
+        "nonvacuity": "The first four choices are one, two, four and three. The ninth and tenth choices give the original example.",
+        "preparer": "site-publication-8aa63e1502043bdf07a1e323efcb04fff0574bcd",
+        "reviewer": "site-review-0V4TEyaet4kTHxNWRvjUzrl6xL6kQs2yqnmITZBdrXY",
+        "source_sha256": "ffd7ed83c42613bc36a28f98801cf0d51a83b9511d5f135e52262d8da944492d",
+        "target_digest": "ca23d578ce4eb7d654f1403c5f9906eeff4717b14fae69d9c02d516dc1b71231"
+      },
+      "source": {
+        "authors": [
+          "Leroy Quet"
+        ],
+        "locator": "Leroy Quet, OEIS A128556, revision thirteen, lines five and six, preceding term rule and permutation question.",
+        "path": "README.md",
+        "prior_credit": "Leroy Quet posed this question in OEIS A128556 in 2007. Diana L. Mecum extended the data and supplied a table of one thousand terms.",
+        "revision": "8aa63e1502043bdf07a1e323efcb04fff0574bcd",
+        "sha256": "ffd7ed83c42613bc36a28f98801cf0d51a83b9511d5f135e52262d8da944492d"
+      },
+      "state": "ready",
+      "target_digest": "ca23d578ce4eb7d654f1403c5f9906eeff4717b14fae69d9c02d516dc1b71231"
     }
   }
 }
