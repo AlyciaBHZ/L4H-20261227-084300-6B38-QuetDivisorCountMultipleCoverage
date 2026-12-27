@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At the first transition the sole prior value is one.",
+      "clause": "seed",
+      "conclusion": "Every candidate sequence begins with the same specified seed.",
+      "definitions": "Index zero in Lean represents the first term indexed by one in the entry.",
+      "dependencies": "Only natural-number indexing and equality are used for the seed.",
+      "hypotheses": "The first value is fixed to one before the recursive condition applies.",
+      "nonvacuity": "The first two values in the independently replayed source are one and two.",
+      "quantifiers": "The existential sequence is indexed by the natural numbers from zero.",
+      "scope_and_credit": "The opening of line five explicitly sets the first value to one.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero can never qualify even if the particular divisor count divides it.",
+      "clause": "positive",
+      "conclusion": "Every selected term is positive, including the independently fixed seed.",
+      "definitions": "Strict inequality with zero defines positivity on the natural-number carrier.",
+      "dependencies": "The test uses the ordinary order on natural numbers.",
+      "hypotheses": "Divisibility alone would allow zero, so positivity is a separate required conjunct.",
+      "nonvacuity": "One is the initial term and two passes the first actual continuation test.",
+      "quantifiers": "Each next term is tested among the positive natural-number candidates.",
+      "scope_and_credit": "The words positive multiple on line five directly require this restriction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The previous value one has exactly one positive divisor.",
+      "clause": "count",
+      "conclusion": "The cardinality supplies the divisor count in the current candidate test.",
+      "definitions": "The finite divisor set has one element for every positive divisor of the input.",
+      "dependencies": "Mathlib Nat.divisors and Finset.card implement the exact counted set.",
+      "hypotheses": "The previous value is positive by the seed condition and earlier successor constraints.",
+      "nonvacuity": "The ninth value twenty-four has eight divisors, confirmed independently.",
+      "quantifiers": "The count is taken from the previous value at every successor step.",
+      "scope_and_credit": "The definition of the divisor count appears in the source name on line five.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the seed every candidate is divisible by the divisor count one.",
+      "clause": "multiple",
+      "conclusion": "From twenty-four the selected sixteen is a multiple of the indicated count eight.",
+      "definitions": "The count divides the candidate exactly when the candidate is a multiple of the count.",
+      "dependencies": "Only standard natural-number divisibility enters the condition.",
+      "hypotheses": "It is imposed in conjunction with positivity and absence from the prior terms.",
+      "nonvacuity": "A strict multiple remains available after earlier multiples have been used.",
+      "quantifiers": "Every successor and every alternative candidate must satisfy this divisibility condition.",
+      "scope_and_credit": "The preceding term, not the current index, supplies the source divisor count.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the first successor step only one previous index is excluded.",
+      "clause": "unused",
+      "conclusion": "No value can appear at two different indices in a legal run.",
+      "definitions": "Absence means no earlier index has the candidate as its sequence value.",
+      "dependencies": "The definition uses natural-number index comparison and value inequality.",
+      "hypotheses": "The quantified condition includes the previous value and all earlier terms.",
+      "nonvacuity": "Eight is rejected when trying to extend the prefix after twenty-four.",
+      "quantifiers": "All natural indices up through the immediately previous index are quantified.",
+      "scope_and_credit": "The source requires that the chosen value does not occur earlier.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "After the seed one, the next unused positive candidate two passes.",
+      "clause": "choice",
+      "conclusion": "Each successor applies the same candidate test to the very next value.",
+      "definitions": "Eligibility means positive, divisible by the preceding divisor count and unused.",
+      "dependencies": "The candidate predicate packages divisor count, divisibility and the preceding indices.",
+      "hypotheses": "The sequence itself supplies the preceding value and the whole earlier prefix.",
+      "nonvacuity": "The verified attachment contains a thousand successive applications of the rule.",
+      "quantifiers": "For every natural-number index the next value is required to be eligible.",
+      "scope_and_credit": "The successor formulation shifts the OEIS index without changing the rule.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A finite prefix leaves infinitely many multiples of its positive divisor count.",
+      "clause": "least",
+      "conclusion": "The eligibility conjunct and lower bound together characterize the least choice uniquely.",
+      "definitions": "Natural-number order bounds the chosen value by every eligible alternative.",
+      "dependencies": "Existence of a least available natural value follows from well-ordering.",
+      "hypotheses": "Alternatives with a prior occurrence are excluded from the comparison.",
+      "nonvacuity": "After twenty-four the first multiple eight is used and sixteen is the next.",
+      "quantifiers": "At each index every eligible alternative natural number is compared with the successor.",
+      "scope_and_credit": "The source specifies the smallest positive multiple avoiding earlier choices.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero is excluded from both the quantified coverage and the set of chosen values.",
+      "clause": "permutation",
+      "conclusion": "Surjectivity of this positive injective sequence is exactly the claimed permutation.",
+      "definitions": "Occurrence is equality with one value of the recursively constrained sequence.",
+      "dependencies": "The equivalence uses injectivity from exclusion of all earlier positions.",
+      "hypotheses": "No positive value may be omitted and duplicate values are already forbidden.",
+      "nonvacuity": "The verified first thousand terms include one but omit seventeen at that finite point.",
+      "quantifiers": "Every positive natural number is required to occur at some natural-number index.",
+      "scope_and_credit": "The permutation question appears in the first listed revision and in line six.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "9681e31d537ed623602dd6bf695057882799760a3431bf607af96e2855cdd26f",
+  "repository": "lean4human/L4H-20261227-084300-6B38-QuetDivisorCountMultipleCoverage",
+  "reviewer_operation": "site-review-0V4TEyaet4kTHxNWRvjUzrl6xL6kQs2yqnmITZBdrXY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The target first fixes the seed, then checks that each successor is the least unused positive multiple of the preceding term's divisor count. At each stage a finite used set excludes only finitely many positive multiples and so the least admissible value exists and is unique. Thus the existence quantifier cannot choose an alternative run. With distinctness forced by the step rule, the separate coverage conjunct is equivalent to the source permutation question.",
+  "source_digest": "ffd7ed83c42613bc36a28f98801cf0d51a83b9511d5f135e52262d8da944492d",
+  "target_id": "proposition"
+}

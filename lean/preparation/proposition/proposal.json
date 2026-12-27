@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "excerpt": "a(1)=1",
+      "id": "seed",
+      "lean_fragment": "a 0 = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "positive multiple",
+      "id": "positive",
+      "lean_fragment": "0 < m",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "number of positive divisors",
+      "id": "count",
+      "lean_fragment": "(a n).divisors.card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "multiple of d(a(n-1))",
+      "id": "multiple",
+      "lean_fragment": "(a n).divisors.card ∣ m",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "does not occur earlier in the sequence",
+      "id": "unused",
+      "lean_fragment": "∀ i : ℕ, i ≤ n → a i ≠ m",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a(n) = the smallest positive multiple",
+      "id": "choice",
+      "lean_fragment": "quetCandidate a n (a (n + 1))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "smallest",
+      "id": "least",
+      "lean_fragment": "∀ m : ℕ, quetCandidate a n m → a (n + 1) ≤ m",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "permutation of the positive integers",
+      "id": "permutation",
+      "lean_fragment": "∀ t : ℕ, 0 < t → ∃ i : ℕ, a i = t",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-8aa63e1502043bdf07a1e323efcb04fff0574bcd",
+  "reading": {
+    "en": {
+      "contribution": "Determine whether the changing divisor counts can keep a positive integer out of the sequence forever.",
+      "credit": "Leroy Quet posed this question in OEIS A128556 in 2007. Diana L. Mecum extended the data and supplied a table of one thousand terms.",
+      "motivation": "The first thousand terms miss seventeen. By the hundred thousandth term it has appeared, but twenty three is still missing. Can a number wait forever?",
+      "statement": "For a positive integer $m$, write $d(m)$ for its number of positive divisors. Start with $a(1)=1$. For each $n\\ge 2$, take $a(n)$ to be the smallest positive multiple of $d(a(n-1))$ absent from $a(1),\\ldots,a(n-1)$.\n\nIs this sequence a permutation of the positive integers? Equivalently, for every integer $t\\ge1$, does some $n\\ge1$ satisfy $a(n)=t$?",
+      "title": "Does Quet’s sequence of multiples of divisor counts reach every positive integer?"
+    },
+    "zh": {
+      "contribution": "判断不断变化的约数个数是否会让某个正整数始终无法入选。",
+      "credit": "Leroy Quet 在 2007 年的 OEIS A128556 中提出这个问题。Diana L. Mecum 扩展了初始数据并提供了一千项的附表。",
+      "motivation": "前一千项里没有十七。算到第十万项时，十七已经出现，二十三却还没有出现。会不会有某个数一直等不到？",
+      "statement": "用 $d(m)$ 表示正整数 $m$ 的正因数个数。令 $a(1)=1$。对每个 $n\\ge 2$，从 $d(a(n-1))$ 的正倍数中选出尚未在 $a(1),\\ldots,a(n-1)$ 中出现过的最小者，记作 $a(n)$。\n\n这个数列是正整数的一个排列吗？换言之，对每个正整数 $t$，是否都存在 $n\\ge1$ 使得 $a(n)=t$？",
+      "title": "按前一项的约数个数取倍数，Quet 的数列能取遍正整数吗？"
+    }
+  },
+  "repository": "lean4human/L4H-20261227-084300-6B38-QuetDivisorCountMultipleCoverage",
+  "review_scope": {
+    "boundary_cases": "The first term is one. The divisor count of one is one, so the least available multiple is two. All later arguments to the divisor count are positive. There is always a positive multiple outside a finite prefix.",
+    "correspondence": {
+      "conclusion": "Every positive integer occurs in the resulting sequence.",
+      "correspondence": "The entry at index zero is the first term. At each following index the predicate tests positivity, divisibility and absence up to and including the previous index. The inequality against every admissible choice fixes the least one. This determines a unique sequence with no repeats, so the final coverage condition is equivalent to a permutation.",
+      "definitions": "The sequence uses natural indices starting at zero for the first term. Each term and each requested value is positive. Candidate multiples use the number of divisors of the last value.",
+      "hypotheses": "For a positive integer $m$, write $d(m)$ for its number of positive divisors. Start with $a(1)=1$. For each $n\\ge 2$, take $a(n)$ to be the smallest positive multiple of $d(a(n-1))$ absent from $a(1),\\ldots,a(n-1)$.",
+      "reviewer": "site-review-0V4TEyaet4kTHxNWRvjUzrl6xL6kQs2yqnmITZBdrXY",
+      "scope": "The first term is one. The divisor count of one is one, so the least available multiple is two. All later arguments to the divisor count are positive. There is always a positive multiple outside a finite prefix.",
+      "source_statement": "For a positive integer $m$, write $d(m)$ for its number of positive divisors. Start with $a(1)=1$. For each $n\\ge 2$, take $a(n)$ to be the smallest positive multiple of $d(a(n-1))$ absent from $a(1),\\ldots,a(n-1)$.\n\nIs this sequence a permutation of the positive integers? Equivalently, for every integer $t\\ge1$, does some $n\\ge1$ satisfy $a(n)=t$?"
+    },
+    "dependencies": "Natural numbers, positive divisors, finite cardinality, divisibility and the usual order.",
+    "domains": "The sequence uses natural indices starting at zero for the first term. Each term and each requested value is positive. Candidate multiples use the number of divisors of the last value.",
+    "nonvacuity": "The first four choices are one, two, four and three. The ninth and tenth choices give the original example.",
+    "preparer": "site-publication-8aa63e1502043bdf07a1e323efcb04fff0574bcd",
+    "reviewer": "site-review-0V4TEyaet4kTHxNWRvjUzrl6xL6kQs2yqnmITZBdrXY",
+    "source_sha256": "ffd7ed83c42613bc36a28f98801cf0d51a83b9511d5f135e52262d8da944492d",
+    "target_digest": "ca23d578ce4eb7d654f1403c5f9906eeff4717b14fae69d9c02d516dc1b71231"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Leroy Quet"
+    ],
+    "locator": "Leroy Quet, OEIS A128556, revision thirteen, lines five and six, preceding term rule and permutation question.",
+    "path": "README.md",
+    "prior_credit": "Leroy Quet posed this question in OEIS A128556 in 2007. Diana L. Mecum extended the data and supplied a table of one thousand terms.",
+    "revision": "8aa63e1502043bdf07a1e323efcb04fff0574bcd",
+    "sha256": "ffd7ed83c42613bc36a28f98801cf0d51a83b9511d5f135e52262d8da944492d"
+  },
+  "source_digest": "ffd7ed83c42613bc36a28f98801cf0d51a83b9511d5f135e52262d8da944492d",
+  "sources": {
+    "README.md": {
+      "sha256": "ffd7ed83c42613bc36a28f98801cf0d51a83b9511d5f135e52262d8da944492d"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.NumberTheory.Divisors\n\ndef quetCandidate (a : ℕ → ℕ) (n m : ℕ) : Prop :=\n  0 < m ∧ (a n).divisors.card ∣ m ∧ ∀ i : ℕ, i ≤ n → a i ≠ m\n\ndef wishpool_target_prop : Prop :=\n  ∃ a : ℕ → ℕ, a 0 = 1 ∧\n    (∀ n : ℕ, quetCandidate a n (a (n + 1)) ∧\n      ∀ m : ℕ, quetCandidate a n m → a (n + 1) ≤ m) ∧\n    ∀ t : ℕ, 0 < t → ∃ i : ℕ, a i = t\n",
+    "state": "preparing",
+    "target_digest": "ca23d578ce4eb7d654f1403c5f9906eeff4717b14fae69d9c02d516dc1b71231"
+  },
+  "target_id": "proposition"
+}
